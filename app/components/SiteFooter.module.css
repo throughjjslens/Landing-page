@@ -7,12 +7,9 @@
   padding: 28px var(--gutter) 32px;
 }
 
-.footer p {
-  margin: 0;
-  font-family: var(--font-serif), serif;
-  font-size: 27px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+.logo {
+  width: 210px;
+  height: auto;
 }
 
 .footer nav {

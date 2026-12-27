@@ -84,3 +84,8 @@ Dark theme:
 - Emoji icons
 - Hover-only primary actions
 - Fake testimonials or invented stats
+
+## Logo
+
+- `public/logo.svg`, shown through `app/components/Logo.js`. Letters follow the text color; the lens and line follow `--gold`
+- The lens on its own is the browser tab icon (`app/icon.svg`)

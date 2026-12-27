@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { BRAND, NAV_LINKS } from "../../lib/siteContent";
 import { useTheme } from "../../hooks/useTheme";
+import Logo from "./Logo";
 import styles from "./SiteHeader.module.css";
 
 function ThemeButton({ theme, onClick }) {
@@ -30,8 +31,7 @@ function ThemeButton({ theme, onClick }) {
 function Brand({ onClick }) {
   return (
     <a className={styles.brand} href="#top" onClick={onClick}>
-      <span className={styles.eyebrow}>{BRAND.eyebrow}</span>
-      <span className={styles.name}>{BRAND.name}</span>
+      <Logo className={styles.logo} />
     </a>
   );
 }

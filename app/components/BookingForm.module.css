@@ -104,6 +104,8 @@
 }
 
 .secondary {
+  background: none;
+  color: inherit;
   box-shadow: inset 0 0 0 1.5px var(--fg);
 }
 
@@ -114,6 +116,89 @@
 .primary:active,
 .secondary:active {
   transform: scale(0.97);
+}
+
+/* ---------- Instagram message ---------- */
+
+.message {
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: clamp(24px, 5vw, 36px);
+  overflow-y: auto;
+  border: 0;
+  border-radius: 28px;
+  background: #f2eee6;
+  color: #17140f;
+  --focus: #17140f;
+}
+
+.message::backdrop {
+  background: rgba(10, 9, 7, 0.72);
+}
+
+.message[open] {
+  animation: open 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.message p {
+  margin: 8px 0 0;
+  color: #5f594f;
+}
+
+.message textarea {
+  display: block;
+  width: 100%;
+  height: min(300px, 38dvh);
+  margin: 20px 0 16px;
+  padding: 16px 18px;
+  resize: none;
+  border: 1.5px solid #8a8275;
+  border-radius: 14px;
+  background: #fff;
+  color: inherit;
+  color-scheme: light;
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.message .primary,
+.back {
+  width: 100%;
+}
+
+.message .primary {
+  background: #17140f;
+  color: #f7f3eb;
+}
+
+.message .primary:hover {
+  background: #332d23;
+}
+
+.back {
+  min-height: 48px;
+  margin-top: 6px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+}
+
+.message .copied {
+  min-height: 1.6em;
+  margin: 0;
+  color: #17140f;
+  font-weight: 500;
+  text-align: center;
 }
 
 .status {

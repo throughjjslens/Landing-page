@@ -1,12 +1,11 @@
 import { BRAND } from "../../lib/siteContent";
+import Logo from "./Logo";
 import styles from "./SiteFooter.module.css";
 
 export default function SiteFooter() {
   return (
     <footer className={styles.footer}>
-      <p>
-        {BRAND.eyebrow} {BRAND.name}
-      </p>
+      <Logo className={styles.logo} />
       <nav aria-label="Social">
         <a href={BRAND.instagram}>Instagram</a>
         <a href={BRAND.tiktok}>TikTok</a>
