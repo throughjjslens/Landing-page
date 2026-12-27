@@ -1,18 +1,28 @@
 "use client";
 
 import { useState } from "react";
-import { WORK_ITEMS } from "../../lib/siteContent";
+import { BRAND, WORK_ITEMS } from "../../lib/siteContent";
 import WorkClip from "./WorkClip";
 import styles from "./WorkSection.module.css";
 
-export default function WorkSection() {
+export default function WorkSection({ stats }) {
   const [active, setActive] = useState(0);
 
   return (
     <section id="work" className={styles.work} aria-labelledby="work-title">
       <h2 id="work-title">
-        Recent moments, <span>straight from the room.</span>
+        Real moments. <span>Real reactions.</span>
       </h2>
+      <ul className={styles.views}>
+        {stats.items.map(({ count, unit }) => (
+          <li key={unit}>
+            <strong>
+              {count}
+              <span> {unit}</span>
+            </strong>
+          </li>
+        ))}
+      </ul>
       <div className={styles.panels}>
         {WORK_ITEMS.map((item, index) => (
           <div
@@ -32,6 +42,11 @@ export default function WorkSection() {
           </div>
         ))}
       </div>
+      <p className={styles.more}>
+        <span>{stats.note}</span>
+        <a href={BRAND.instagram}>Watch on Instagram</a>
+        <a href={BRAND.tiktok}>Watch on TikTok</a>
+      </p>
     </section>
   );
 }

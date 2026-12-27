@@ -69,7 +69,7 @@ export default function SiteHeader() {
 
   // The menu is phone and tablet only, so close it if the window grows.
   useEffect(() => {
-    const wide = window.matchMedia("(min-width: 861px)");
+    const wide = window.matchMedia("(min-width: 1021px)");
     const onChange = () => wide.matches && menuRef.current?.close();
     wide.addEventListener("change", onChange);
     return () => wide.removeEventListener("change", onChange);
@@ -84,7 +84,7 @@ export default function SiteHeader() {
 
         <div className={styles.capsule}>
           <nav className={styles.links} aria-label="Primary">
-            {NAV_LINKS.map((link) => (
+            {NAV_LINKS.filter((link) => !link.menuOnly).map((link) => (
               <a
                 key={link.href}
                 href={link.href}

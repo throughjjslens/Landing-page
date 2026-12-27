@@ -56,7 +56,7 @@ Dark theme:
 - Poster-scale serif headline sits behind the film: first line top-left, second line bottom-right
 - Lead and booking action sit bottom-left; availability sits top-right
 - Navbar is a floating bar with a center capsule holding the links
-- Sections below the hero are light, sans-serif and grid-based: expanding clip panels, a running list of event types, about, FAQ, a dark rounded booking panel
+- Sections below the hero are light, sans-serif and grid-based: view counts and expanding clip panels, services, delivery bars, package builder with a dark estimate panel, steps, Meet JJ, FAQ, a dark booking panel
 - No small label above headings; no repeated fade-in reveals
 - Generous negative space; no identical SaaS cards
 - Full-bleed sections with a shared gutter (32px, 20px on small screens)

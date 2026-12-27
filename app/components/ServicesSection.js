@@ -5,16 +5,16 @@ export default function ServicesSection() {
   return (
     <section className={styles.services} id="services" aria-labelledby="services-title">
       <h2 id="services-title">
-        If people are gathering, <span>we will film it.</span>
+        Your videographer films the day. <span>We film the feeling around it.</span>
       </h2>
       <p className={styles.events}>
-        We cover{" "}
+        Content creation for{" "}
         {EVENTS.map(({ plural }) => (
           <span key={plural}>
             <strong>{plural}</strong>,{" "}
           </span>
         ))}
-        and whatever you are planning next.
+        and every celebration in between.
       </p>
       <div className={styles.list}>
         {SERVICES.map((service) => (

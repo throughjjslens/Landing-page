@@ -224,7 +224,7 @@
 .menuLinks a {
   padding: 6px 0;
   font-family: var(--font-serif), serif;
-  font-size: min(17vw, 10.5dvh);
+  font-size: min(14.5vw, 9dvh);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.045em;
@@ -255,7 +255,7 @@
   margin-left: auto;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1020px) {
   .bar {
     grid-template-columns: 1fr auto;
     padding: 0 6px 0 14px;

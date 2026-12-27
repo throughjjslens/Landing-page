@@ -7,6 +7,61 @@
   padding: 0 var(--gutter);
 }
 
+/* The biggest number gets the most room. */
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px 40px;
+  margin: clamp(36px, 5vw, 72px) 0 0;
+  padding: 0 var(--gutter);
+  list-style: none;
+}
+
+.views strong {
+  display: block;
+  color: var(--fg);
+  font-size: clamp(48px, 6vw, 96px);
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+.views li:first-child strong {
+  font-size: clamp(104px, 17vw, 290px);
+}
+
+.views strong span {
+  color: var(--soft);
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 28px;
+  margin: 16px 0 0;
+  padding: 0 var(--gutter);
+  color: var(--muted);
+}
+
+.more span {
+  margin-right: auto;
+}
+
+.more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--fg);
+  font-weight: 500;
+  text-underline-offset: 5px;
+}
+
 .panels {
   display: flex;
   gap: 10px;

@@ -1,0 +1,342 @@
+.packages {
+  padding: var(--section) var(--gutter) 0;
+  scroll-margin-top: calc(var(--section) * -0.4);
+}
+
+.packages svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.kinds {
+  display: flex;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--pill);
+}
+
+.kinds button {
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.kinds button[aria-pressed="true"] {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+}
+
+.builder {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: start;
+  gap: 24px clamp(24px, 5vw, 80px);
+  margin-top: clamp(40px, 5vw, 72px);
+}
+
+.packages fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------- packages ---------- */
+
+.tiers {
+  display: grid;
+  gap: 10px;
+}
+
+.tiers label {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 24px;
+  padding: 22px 26px;
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px var(--line);
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.tiers label:hover {
+  background: var(--pill);
+}
+
+.tiers label:has(input:checked) {
+  background: var(--pill);
+  box-shadow: inset 0 0 0 2px var(--fg);
+}
+
+.tiers label:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.tiers input {
+  position: absolute;
+  opacity: 0;
+}
+
+.name,
+.price {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.price,
+.hours {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.blurb,
+.hours {
+  color: var(--muted);
+}
+
+/* ---------- adjustments ---------- */
+
+.stepper {
+  display: grid;
+  grid-template-columns: 1fr 48px 40px 48px;
+  align-items: center;
+  gap: 4px;
+  margin-top: 28px;
+}
+
+.stepper + .stepper {
+  margin-top: 16px;
+}
+
+.stepper p {
+  margin: 0;
+  padding-right: 16px;
+  line-height: 1.4;
+}
+
+.stepper strong,
+.stepper p span {
+  display: block;
+}
+
+.stepper strong,
+.addons legend {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.stepper p span {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pill);
+  color: inherit;
+}
+
+.stepper button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.stepper output {
+  font-size: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.packages .addons {
+  margin-top: 36px;
+}
+
+.addons legend {
+  margin: 0 0 6px;
+  padding: 0;
+}
+
+.addons label {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  cursor: pointer;
+}
+
+.addons input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.addons label > :last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- estimate ---------- */
+
+/* Dark in both themes, so its colors are fixed here. */
+.summary {
+  --focus: #f3eee6;
+  position: sticky;
+  top: calc(var(--nav-height) + 16px);
+  padding: clamp(24px, 2.6vw, 38px);
+  border-radius: 28px;
+  background: #1a1611;
+  color: #f3eee6;
+}
+
+.total {
+  margin: 6px 0 20px;
+  font-size: clamp(60px, 6.4vw, 100px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.summary ul,
+.summary dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lines li,
+.summary dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 3px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary .included {
+  display: grid;
+  gap: 7px;
+  margin: 20px 0;
+  color: #cfc7ba;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.included li {
+  display: flex;
+  gap: 10px;
+}
+
+.included svg {
+  margin-top: 1px;
+  color: #d4b57a;
+}
+
+.summary dl {
+  padding-top: 16px;
+  border-top: 1px solid #4a4337;
+}
+
+.summary dd {
+  margin: 0;
+}
+
+.summary a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  margin-top: 22px;
+  border-radius: 999px;
+  background: #f3eee6;
+  color: #17140f;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.15s ease-out;
+}
+
+.summary a:hover {
+  background: #fff;
+}
+
+.summary a:active {
+  transform: scale(0.98);
+}
+
+.note {
+  margin: 16px 0 0;
+  color: #b5ada0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 980px) {
+  .builder {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .summary {
+    position: static;
+    margin: 0 -8px;
+  }
+}
+
+@media (max-width: 560px) {
+  .tiers label {
+    padding: 18px 20px;
+  }
+
+  .name,
+  .price {
+    font-size: 21px;
+  }
+
+  .kinds {
+    width: 100%;
+  }
+
+  .kinds button {
+    flex: 1;
+    padding: 0 12px;
+  }
+}

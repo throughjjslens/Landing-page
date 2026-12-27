@@ -25,9 +25,10 @@ const data = {
       image: `${BRAND.url}/opengraph-image.jpg`,
       logo: `${BRAND.url}/apple-icon.png`,
       email: BRAND.email,
+      founder: { "@type": "Person", name: "JJ", jobTitle: "Founder and creative director" },
       sameAs: [BRAND.instagram, BRAND.tiktok],
       areaServed: AREAS.map(({ type, name }) => ({ "@type": type, name })),
-      knowsAbout: EVENTS.map(({ single }) => `${single} videography`),
+      knowsAbout: EVENTS.map(({ single }) => `${single} content creation`),
       makesOffer: SERVICES.map(({ title, body }) => ({
         "@type": "Offer",
         itemOffered: { "@type": "Service", name: title, description: body },

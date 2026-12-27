@@ -4,6 +4,20 @@
   gap: 24px 16px;
 }
 
+.chosen {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0;
+  padding: 15px 18px;
+  border-radius: 14px;
+  background: #d4b57a;
+  color: #17140f;
+  font-size: 17px;
+  font-weight: 500;
+}
+
 .form label {
   display: grid;
   grid-column: 1 / -1;

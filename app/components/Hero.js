@@ -24,7 +24,7 @@ export default function Hero() {
 
       <div className={styles.intro}>
         <p className={styles.lead}>
-          Event videography and social content across the DMV, made to feel like being in the room.
+          Content creation for birthdays, weddings and every celebration worth remembering.
         </p>
         <div className={styles.actions}>
           <a className={styles.cta} href={BRAND.instagramDm}>
@@ -33,8 +33,8 @@ export default function Hero() {
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </a>
-          <a className={styles.watch} href="#work">
-            Watch the films
+          <a className={styles.watch} href="#packages">
+            See packages
           </a>
         </div>
       </div>

@@ -1,0 +1,24 @@
+import styles from "./MeetSection.module.css";
+
+export default function MeetSection() {
+  return (
+    <section className={styles.meet} id="meet" aria-labelledby="meet-title">
+      <h2 id="meet-title">Hi, I&rsquo;m JJ.</h2>
+      <div className={styles.copy}>
+        <p className={styles.lead}>
+          I&rsquo;m the founder and creative director of Through JJ&rsquo;s Lens, based in Maryland.
+          I started as someone who sees ordinary moments differently, and I turn them into content
+          people relive and share for years.
+        </p>
+        <p>
+          I grew up on music from across Africa, the Caribbean and the US, so I can build a plan
+          around your culture and your playlist, whether that is Cameroonian, Nigerian, Ghanaian,
+          Ivorian, Congolese, South African or something all your own.
+        </p>
+        <p>
+          I show up energetic, welcoming and ready to make your people comfortable on camera.
+        </p>
+      </div>
+    </section>
+  );
+}
