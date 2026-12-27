@@ -1,4 +1,5 @@
 .hero {
+  --size: min(17vw, 36dvh); /* the headline */
   position: relative;
   isolation: isolate;
   /* Run underneath the floating navbar. */
@@ -10,7 +11,6 @@
 /* ---------- headline, behind the film ---------- */
 
 .title {
-  --size: min(17vw, 36dvh);
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -43,6 +43,11 @@
   /* One line, sized to leave room for the copy on its left. */
   font-size: min(10.4vw, 21.6dvh, calc((100vw - 530px) / 6.6));
   letter-spacing: -0.05em;
+}
+
+/* Line breaks for phones only. */
+.title br {
+  display: none;
 }
 
 .lineOne > span,
@@ -188,31 +193,31 @@
   transform: scale(0.97);
 }
 
+/* The headline splits around the film: one line above it, one line below. */
 @media (max-width: 860px) {
-  .title {
+  .hero {
     --size: min(19.6vw, 16dvh);
-  }
-
-  .lineOne {
-    top: calc(var(--nav-height) + 4px);
-  }
-
-  .lineTwo {
-    top: calc(var(--nav-height) + 4px + var(--size) * 0.96);
-    bottom: auto;
-    font-size: calc(var(--size) * 0.68);
+    --edge: max(24px, env(safe-area-inset-bottom));
+    --copy: 138px; /* two lines of text and the buttons */
   }
 
   .booking {
-    top: auto;
-    right: auto;
-    left: var(--gutter);
-    bottom: 196px;
-    text-align: left;
+    top: calc(var(--nav-height) + 8px);
+  }
+
+  .lineOne {
+    top: calc(var(--nav-height) + 56px);
+  }
+
+  .lineTwo {
+    bottom: calc(var(--edge) + var(--copy));
+    font-size: calc(var(--size) * 0.69);
+    line-height: 1;
+    padding-bottom: 0;
   }
 
   .intro {
-    bottom: max(24px, env(safe-area-inset-bottom));
+    bottom: var(--edge);
   }
 
   .lead {
@@ -228,5 +233,48 @@
   .watch {
     padding: 0 18px;
     font-size: 15px;
+  }
+}
+
+/* Phones: each half breaks onto two lines, so the words can be as big as they
+   are on desktop. The booking line fills the space beside "day,". */
+@media (max-width: 600px) {
+  .hero {
+    --size: min(31.5vw, 13.6dvh);
+    --copy: 160px; /* three lines of text and the buttons */
+  }
+
+  .title br {
+    display: inline;
+  }
+
+  .title {
+    line-height: 0.76;
+  }
+
+  .lineOne {
+    top: calc(var(--nav-height) - 2px);
+    padding-top: 0.16em;
+  }
+
+  .lineTwo {
+    font-size: calc(var(--size) * 0.76);
+    line-height: 0.8;
+    padding-top: 0.12em;
+    padding-bottom: 0.12em;
+    text-align: right;
+  }
+
+  .booking {
+    top: calc(var(--nav-height) + var(--size) * 1.12);
+    z-index: 0; /* the film rolls over it, like the headline */
+    max-width: 11rem;
+    font-size: 14px;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  .lead {
+    max-width: 17.5rem;
   }
 }

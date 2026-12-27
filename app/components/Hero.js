@@ -7,10 +7,15 @@ export default function Hero() {
       {/* The headline sits under the canvas, so the film rolls over the words. */}
       <h1 className={styles.title}>
         <span className={styles.lineOne}>
-          <span>Your big day,</span>
+          <span>
+            Your big <br />
+            day,
+          </span>
         </span>{" "}
         <span className={styles.lineTwo}>
-          <span>filmed like a movie.</span>
+          <span>
+            filmed like <br />a movie.
+          </span>
         </span>
       </h1>
 
