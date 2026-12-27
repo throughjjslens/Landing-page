@@ -4,10 +4,28 @@ import { useEffect, useRef, useState } from "react";
 import { startFilmReel } from "../lib/filmreel";
 
 const FRAMES = Array.from({ length: 10 }, (_, i) => `/frames/f${String(i + 1).padStart(2, "0")}.jpg`);
+const CLIPS = Array.from({ length: 6 }, (_, i) => `/clips/clip${i + 1}.mp4`);
+
+function readColors() {
+  const cs = getComputedStyle(document.documentElement);
+  const v = (n, d) => cs.getPropertyValue(n).trim() || d;
+  return {
+    bg: v("--bg", "#fffcf6"),
+    film: v("--film", "#1a1712"),
+    edge: v("--film-edge", "#3a3328"),
+    hole: v("--bg", "#fffcf6"),
+    gold: v("--gold", "#f2b33d"),
+    goldDeep: v("--gold-deep", "#b8760a"),
+  };
+}
+
+const pad = (n) => String(n).padStart(2, "0");
 
 export default function FilmHero() {
   const canvasRef = useRef(null);
+  const tcRef = useRef(null);
   const [theme, setTheme] = useState("light");
+  const [mode, setMode] = useState("3d");
 
   useEffect(() => {
     let saved = null;
@@ -23,20 +41,39 @@ export default function FilmHero() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const read = () => {
-      const cs = getComputedStyle(document.documentElement);
-      const v = (n, d) => cs.getPropertyValue(n).trim() || d;
-      return {
-        film: v("--film", "#1a1712"),
-        edge: v("--film-edge", "#3a3328"),
-        hole: v("--bg", "#fffcf6"),
-        gold: v("--gold", "#f2b33d"),
-        goldDark: v("--gold-deep", "#b8760a"),
-      };
+    let handle = null;
+    let cancelled = false;
+
+    (async () => {
+      if (mode === "3d") {
+        try {
+          const { startThreeReel } = await import("../lib/threereel");
+          if (cancelled) return;
+          handle = startThreeReel(canvas, {
+            clips: CLIPS,
+            posters: FRAMES,
+            getColors: readColors,
+            reduceMotion: reduce,
+            onTime: (t) => {
+              if (!tcRef.current) return;
+              const s = Math.floor(t);
+              tcRef.current.textContent = `00:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(Math.floor((t % 1) * 24))}`;
+            },
+          });
+          return;
+        } catch (e) {
+          if (!cancelled) setMode("2d");
+          return;
+        }
+      }
+      handle = startFilmReel(canvas, { frames: FRAMES, getColors: readColors, reduceMotion: reduce });
+    })();
+
+    return () => {
+      cancelled = true;
+      if (handle) handle.stop();
     };
-    const reel = startFilmReel(canvas, { frames: FRAMES, getColors: read, reduceMotion: reduce });
-    return () => reel.stop();
-  }, []);
+  }, [mode]);
 
   const toggle = () => {
     const next = theme === "light" ? "dark" : "light";
@@ -49,7 +86,15 @@ export default function FilmHero() {
 
   return (
     <>
-      <canvas ref={canvasRef} className="reel" aria-hidden="true" />
+      <canvas key={mode} ref={canvasRef} className="reel" aria-hidden="true" />
+      <div className="leak" aria-hidden="true" />
+      <div className="grain" aria-hidden="true" />
+      <div className="vignette" aria-hidden="true" />
+      <div className="bar top" aria-hidden="true" />
+      <div className="bar bottom" aria-hidden="true" />
+      <div className="rec" aria-hidden="true">
+        <span className="rec-dot" /> REC <span ref={tcRef}>00:00:00:00</span>
+      </div>
       <button className="theme" onClick={toggle} aria-label="Switch light and dark mode">
         {theme === "light" ? "Dark" : "Light"}
       </button>
