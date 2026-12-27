@@ -5,14 +5,14 @@ export default function FaqSection() {
   return (
     <section className={styles.faq} id="faq" aria-labelledby="faq-title">
       <div className={styles.intro}>
-        <h2 id="faq-title">
+        <h2 id="faq-title" data-motion="title">
           Good questions, <span>short answers.</span>
         </h2>
         <p>
           Something else on your mind? <a href={`mailto:${BRAND.email}`}>Send us an email</a>
         </p>
       </div>
-      <div className={styles.list}>
+      <div className={styles.list} data-motion="items">
         {FAQS.map(({ question, answer }) => (
           <details key={question} name="faq">
             <summary>

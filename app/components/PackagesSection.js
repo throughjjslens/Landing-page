@@ -85,7 +85,7 @@ export default function PackagesSection() {
   return (
     <section className={styles.packages} id="packages" aria-labelledby="packages-title">
       <div className={styles.head}>
-        <h2 id="packages-title">
+        <h2 id="packages-title" data-motion="title">
           Clear coverage. <span>Clear pricing.</span>
         </h2>
         <div className={styles.kinds} role="group" aria-label="Type of event">
@@ -102,7 +102,7 @@ export default function PackagesSection() {
         </div>
       </div>
 
-      <div className={styles.builder}>
+      <div className={styles.builder} data-motion="items">
         <div>
           <fieldset className={styles.tiers}>
             <legend className={styles.hidden}>Package</legend>

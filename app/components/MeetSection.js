@@ -3,8 +3,8 @@ import styles from "./MeetSection.module.css";
 export default function MeetSection() {
   return (
     <section className={styles.meet} id="meet" aria-labelledby="meet-title">
-      <h2 id="meet-title">Hi, I&rsquo;m JJ.</h2>
-      <div className={styles.copy}>
+      <h2 id="meet-title" data-motion="slide">Hi, I&rsquo;m JJ.</h2>
+      <div className={styles.copy} data-motion="items">
         <p className={styles.lead}>
           I&rsquo;m the founder and creative director of Through JJ&rsquo;s Lens, based in Maryland.
           I started as someone who sees ordinary moments differently, and I turn them into content

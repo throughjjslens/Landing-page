@@ -2,6 +2,7 @@ import { Cormorant_Garamond, Outfit } from "next/font/google";
 import StructuredData from "./components/StructuredData";
 import { BRAND } from "../lib/siteContent";
 import "./globals.css";
+import "./motion.css";
 
 const serif = Cormorant_Garamond({
   subsets: ["latin"],

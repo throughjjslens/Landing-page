@@ -1,4 +1,5 @@
 import { getStats } from "../lib/instagram";
+import ScrollMotion from "./components/ScrollMotion";
 import SiteHeader from "./components/SiteHeader";
 import Hero from "./components/Hero";
 import WorkSection from "./components/WorkSection";
@@ -36,6 +37,7 @@ export default async function Home() {
         <BookSection />
       </main>
       <SiteFooter />
+      <ScrollMotion />
     </div>
   );
 }

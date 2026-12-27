@@ -1,0 +1,100 @@
+/* Scroll movement. ScrollMotion.js sets data-wait, data-enter and --progress. */
+:root {
+  --glide: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media screen {
+  [data-wait] {
+    opacity: 0;
+  }
+}
+
+[data-enter="items"],
+[data-enter="rise"] {
+  animation: rise 0.8s var(--glide) var(--delay, 0ms) backwards;
+}
+
+/* Headings are uncovered line by line. */
+[data-enter="title"] {
+  animation: uncover 1s var(--glide) backwards;
+}
+
+[data-enter="title"] > span {
+  animation: rise 1s var(--glide) 0.14s backwards;
+}
+
+/* Clips open upward, like a shutter. */
+[data-enter="wipe"] {
+  animation: shutter 1.1s var(--glide) var(--delay, 0ms) backwards;
+}
+
+/* Delivery bars run out to their length, then say what arrives. */
+[data-enter="bars"] > :first-child {
+  animation: run 1.1s var(--glide) var(--delay, 0ms) backwards;
+}
+
+[data-enter="bars"] > :last-child {
+  animation: rise 0.7s var(--glide) calc(var(--delay, 0ms) + 0.35s) backwards;
+}
+
+/* The unit appears once the number has settled. */
+[data-motion="count"] strong > span {
+  transition: opacity 0.4s ease;
+}
+
+[data-counting] strong > span {
+  opacity: 0;
+}
+
+[data-motion="light"] strong {
+  transition: color 0.45s ease;
+}
+
+[data-motion="light"] strong[data-dim] {
+  color: var(--soft);
+}
+
+[data-motion="slide"] {
+  transform: translateX(calc((1 - var(--progress, 1)) * 22vw));
+}
+
+[data-motion="grow"] {
+  transform: scale(calc(0.88 + var(--progress, 1) * 0.12));
+  transform-origin: 50% 0;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+}
+
+@keyframes uncover {
+  from {
+    clip-path: inset(-10% -5% 100% -5%);
+    transform: translateY(45%);
+  }
+  to {
+    clip-path: inset(-10% -5% -20% -5%);
+  }
+}
+
+@keyframes shutter {
+  from {
+    clip-path: inset(100% 0 0 0 round var(--radius));
+    transform: translateY(60px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round var(--radius));
+  }
+}
+
+@keyframes run {
+  from {
+    clip-path: inset(0 100% 0 0 round var(--radius));
+  }
+  to {
+    clip-path: inset(0 0 0 0 round var(--radius));
+  }
+}

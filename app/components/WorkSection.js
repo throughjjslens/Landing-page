@@ -10,10 +10,10 @@ export default function WorkSection({ stats }) {
 
   return (
     <section id="work" className={styles.work} aria-labelledby="work-title">
-      <h2 id="work-title">
+      <h2 id="work-title" data-motion="title">
         Real moments. <span>Real reactions.</span>
       </h2>
-      <ul className={styles.views}>
+      <ul className={styles.views} data-motion="count">
         {stats.items.map(({ count, unit }) => (
           <li key={unit}>
             <strong>
@@ -23,7 +23,7 @@ export default function WorkSection({ stats }) {
           </li>
         ))}
       </ul>
-      <div className={styles.panels}>
+      <div className={styles.panels} data-motion="wipe">
         {WORK_ITEMS.map((item, index) => (
           <div
             key={item.id}

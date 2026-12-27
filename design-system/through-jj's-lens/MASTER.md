@@ -66,7 +66,7 @@ Dark theme:
 
 - One orchestrated hero load
 - Film reel is interactive (drag to advance)
-- Section reveals are short and optional
+- Scroll movement is in `app/motion.css`: each section moves in a way that fits its content, once, in about a second
 - Honor `prefers-reduced-motion`
 - Page scroll is never hijacked by the reel
 
