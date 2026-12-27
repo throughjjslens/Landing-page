@@ -1,46 +1,37 @@
+import FilmHero from "./FilmHero";
+
 export default function Home() {
   return (
-    <main className="wrap">
-      <div className="card">
-        <p className="brand">
-          <span>THROUGH</span>
-          <span className="brand-name">JJ&rsquo;s Lens</span>
-        </p>
+    <main className="stage">
+      <FilmHero />
 
-        <span className="rule" aria-hidden="true" />
+      <header className="brand">
+        <span className="brand-top">THROUGH</span>
+        <span className="brand-name">JJ&rsquo;s Lens</span>
+      </header>
 
-        <h1 className="title">Coming soon</h1>
-
+      <section className="copy">
+        <p className="eyebrow">Now booking 2027 | 2028</p>
+        <h1>
+          Coming soon<span className="dot">.</span>
+          <br />
+          <em>Unroll the day.</em>
+        </h1>
         <p className="lead">
-          Content creation for weddings and every celebration worth
-          remembering.
+          Content creation for weddings and every celebration worth remembering.
         </p>
-
-        <p className="booking">Now booking 2027 &nbsp;|&nbsp; 2028</p>
-
         <div className="actions">
-          <a
-            className="btn"
-            href="https://ig.me/m/throughjjslens__"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a className="btn" href="https://ig.me/m/throughjjslens__">
             Message me on Instagram
           </a>
-          <a
-            className="btn btn-ghost"
-            href="https://www.instagram.com/throughjjslens__/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a className="btn ghost" href="https://www.instagram.com/throughjjslens__/">
             @throughjjslens__
           </a>
         </div>
+        <p className="mail">Or email throughjjslens@gmail.com</p>
+      </section>
 
-        <p className="email">
-          Or email <span>throughjjslens@gmail.com</span>
-        </p>
-      </div>
+      <p className="hint">Scroll or drag to roll the film</p>
     </main>
   );
 }
