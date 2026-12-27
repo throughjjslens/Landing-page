@@ -54,11 +54,6 @@ export default function FilmHero() {
             posters: FRAMES,
             getColors: readColors,
             reduceMotion: reduce,
-            onTime: (t) => {
-              if (!tcRef.current) return;
-              const s = Math.floor(t);
-              tcRef.current.textContent = `00:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(Math.floor((t % 1) * 24))}`;
-            },
           });
           return;
         } catch (e) {
@@ -84,20 +79,37 @@ export default function FilmHero() {
     } catch (e) {}
   };
 
+  useEffect(() => {
+    const target = new Date("2027-01-01T00:00:00-05:00").getTime();
+    const tick = () => {
+      if (!tcRef.current) return;
+      let d = Math.max(0, target - Date.now());
+      const days = Math.floor(d / 864e5);
+      d %= 864e5;
+      const hh = Math.floor(d / 36e5);
+      d %= 36e5;
+      const mm = Math.floor(d / 6e4);
+      const ss = Math.floor((d % 6e4) / 1e3);
+      tcRef.current.textContent = `${pad(days)}:${pad(hh)}:${pad(mm)}:${pad(ss)}`;
+    };
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, []);
+
   return (
     <>
       <canvas key={mode} ref={canvasRef} className="reel" aria-hidden="true" />
-      <div className="leak" aria-hidden="true" />
-      <div className="grain" aria-hidden="true" />
-      <div className="vignette" aria-hidden="true" />
-      <div className="bar top" aria-hidden="true" />
-      <div className="bar bottom" aria-hidden="true" />
-      <div className="rec" aria-hidden="true">
-        <span className="rec-dot" /> REC <span ref={tcRef}>00:00:00:00</span>
+      <div className="pill r0" aria-label="Opening January 1, 2027">
+        <span>Coming soon</span>
+        <i className="pill-dot" />
+        <span ref={tcRef} className="pill-count">00:00:00:00</span>
       </div>
-      <button className="theme" onClick={toggle} aria-label="Switch light and dark mode">
-        {theme === "light" ? "Dark" : "Light"}
-      </button>
+      <nav className="links r0">
+        <a href="https://www.instagram.com/throughjjslens__/">instagram</a>
+        <a href="https://www.tiktok.com/@throughjjslens__">tiktok</a>
+        <button onClick={toggle} aria-label="Switch light and dark mode">{theme === "light" ? "dark" : "light"}</button>
+      </nav>
     </>
   );
 }

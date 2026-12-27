@@ -1,33 +1,35 @@
 import FilmHero from "./FilmHero";
 
+const THUMBS = [1, 3, 5, 7, 9];
+
 export default function Home() {
   return (
     <main className="stage">
       <FilmHero />
 
-      <header className="brand">
+      <header className="brand r0">
         <span className="brand-top">THROUGH</span>
         <span className="brand-name">JJ&rsquo;s Lens</span>
       </header>
 
       <section className="copy">
-        <p className="presents r1">Through JJ&rsquo;s Lens presents</p>
-        <h1 className="r2">
-          <span className="mask"><span>Coming soon<i className="dot">.</i></span></span>
+        <p className="eyebrow r1">Now booking 2027 | 2028</p>
+        <h1>
+          <span className="mask"><span className="l1">Unroll the</span></span>
+          <span className="mask"><span className="l2">big day.</span></span>
         </h1>
-        <p className="tag r3">
-          <em>Unroll the day.</em>
-        </p>
-        <p className="eyebrow r4">Now booking 2027 | 2028</p>
-        <p className="lead r4">
-          Content creation for weddings and every celebration worth remembering.
-        </p>
-        <div className="actions r5">
-          <a className="btn" href="https://ig.me/m/throughjjslens__">Message me on Instagram</a>
-          <a className="btn ghost" href="https://www.instagram.com/throughjjslens__/">@throughjjslens__</a>
-        </div>
-        <p className="mail r5">Or email throughjjslens@gmail.com</p>
+        <p className="lead r3">Content creation for weddings and every celebration worth remembering.</p>
+        <p className="mail r3">Email throughjjslens@gmail.com</p>
       </section>
+
+      <aside className="pick r4">
+        <div className="thumbs">
+          {THUMBS.map((n) => (
+            <img key={n} src={`/frames/f${String(n).padStart(2, "0")}.jpg`} alt="" />
+          ))}
+        </div>
+        <a className="btn" href="https://ig.me/m/throughjjslens__">Book your date</a>
+      </aside>
     </main>
   );
 }
