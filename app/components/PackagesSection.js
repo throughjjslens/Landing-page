@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { setChosenPackage } from "../../lib/chosenPackage";
+import { useEffect, useState } from "react";
+import { onChooseKind, setChosenPackage } from "../../lib/chosenPackage";
 import {
   ADDONS,
   ALWAYS_INCLUDED,
@@ -14,14 +14,23 @@ import {
   count,
   estimate,
   money,
+  reelsIncluded,
   tierPrice,
 } from "../../lib/packages";
 import styles from "./PackagesSection.module.css";
 
-const startOf = (kind) => {
-  const tier = PACKAGES[kind].tiers.find((t) => t.id === PACKAGES[kind].start);
-  return { kind, tier, hours: tier.hours, extraReels: 0, addons: [] };
+const startOf = (kind, style = Object.keys(PACKAGES[kind].styles)[0]) => {
+  const tier = PACKAGES[kind].styles[style].tiers.find((t) => t.popular);
+  return { kind, style, tier, hours: tier.hours, extraReels: 0, addons: [] };
 };
+
+// "White wedding, Full Day", but not "White wedding, Wedding".
+const fullName = (style, tier) =>
+  !style.label || style.days === 2
+    ? tier.name
+    : style.label.toLowerCase().includes(tier.name.toLowerCase())
+      ? style.label
+      : `${style.label}, ${tier.name}`;
 
 function Stepper({ label, note, value, min, max, onChange }) {
   return (
@@ -57,9 +66,14 @@ function Stepper({ label, note, value, min, max, onChange }) {
 
 export default function PackagesSection() {
   const [state, setState] = useState(() => startOf("wedding"));
-  const { kind, tier, hours, extraReels, addons } = state;
-  const { tiers } = PACKAGES[kind];
+  const { kind, style: styleId, tier, hours, extraReels, addons } = state;
+  const { styles: choices, addons: offered, note, event = null } = PACKAGES[kind];
+  const style = choices[styleId];
+  const { tiers, days = 1, minHours = 1 } = style;
+  const name = fullName(style, tier);
   const result = estimate(state);
+  useEffect(() => onChooseKind((next) => setState(startOf(next))), []);
+
   const update = (change) => setState((current) => ({ ...current, ...change }));
 
   // Changing the hours moves you to the package that fits them.
@@ -76,18 +90,22 @@ export default function PackagesSection() {
 
   const onChoose = () =>
     setChosenPackage({
-      event: kind === "wedding" ? "Wedding" : null,
-      name: tier.name,
-      summary: `${tier.name}: ${result.lines.map((line) => line.label).join(", ")}`,
+      event,
+      name,
+      summary: `${name}: ${result.lines.map((line) => line.label).join(", ")}`,
       total: money(result.total),
     });
 
   return (
     <section className={styles.packages} id="packages" aria-labelledby="packages-title">
       <div className={styles.head}>
-        <h2 id="packages-title" data-motion="title">
-          Clear coverage. <span>Clear pricing.</span>
-        </h2>
+        <div>
+          <p className="label">Packages</p>
+          <h2 id="packages-title" data-motion="title">
+            Clear coverage. <span>Clear prices.</span>
+          </h2>
+          <p>No guessing. Pick what fits, then change the hours to see your price.</p>
+        </div>
         <div className={styles.kinds} role="group" aria-label="Type of event">
           {Object.entries(PACKAGES).map(([key, { label }]) => (
             <button
@@ -102,6 +120,22 @@ export default function PackagesSection() {
         </div>
       </div>
 
+      {style.label ? (
+        <div className={styles.choices} role="group" aria-label="Which wedding?" data-motion="items">
+          {Object.entries(choices).map(([key, choice]) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={key === styleId}
+              onClick={() => setState(startOf(kind, key))}
+            >
+              <strong>{choice.label}</strong>
+              <span>{choice.blurb}</span>
+            </button>
+          ))}
+        </div>
+      ) : null}
+
       <div className={styles.builder} data-motion="items">
         <div>
           <fieldset className={styles.tiers}>
@@ -114,25 +148,30 @@ export default function PackagesSection() {
                   checked={t.id === tier.id}
                   onChange={() => update({ tier: t, hours: t.hours })}
                 />
-                <span className={styles.name}>{t.name}</span>
-                <span className={styles.price}>{money(tierPrice(t))}</span>
+                <span className={styles.name}>
+                  {t.name}
+                  {t.popular ? <em>Most popular</em> : null}
+                </span>
+                <span className={styles.price}>{money(tierPrice(t, days))}</span>
                 <span className={styles.blurb}>{t.blurb}</span>
-                <span className={styles.hours}>Up to {count(t.hours, "hour")}</span>
+                <span className={styles.hours}>
+                  {days === 2 ? `${t.hours} hours each day` : `Up to ${count(t.hours, "hour")}`}
+                </span>
               </label>
             ))}
           </fieldset>
 
           <Stepper
-            label="Hours"
+            label={days === 2 ? "Hours on each day" : "Hours"}
             note={RATE_NOTE}
             value={hours}
-            min={1}
+            min={minHours}
             max={MAX_HOURS}
             onChange={onHours}
           />
           <Stepper
             label="Extra edited reels"
-            note={`${money(EXTRA_REEL)} each`}
+            note={`${reelsIncluded(hours, days, tier.luxury)} included, then ${money(EXTRA_REEL)} each`}
             value={extraReels}
             min={0}
             max={MAX_EXTRA_REELS}
@@ -141,7 +180,7 @@ export default function PackagesSection() {
 
           <fieldset className={styles.addons}>
             <legend>Add what you want</legend>
-            {ADDONS.map((addon) => {
+            {ADDONS.filter(({ id }) => offered.includes(id)).map((addon) => {
               const included = Boolean(addon.includedFrom) && hours >= addon.includedFrom;
               return (
                 <label key={addon.id}>
@@ -151,7 +190,10 @@ export default function PackagesSection() {
                     disabled={included}
                     onChange={() => onAddon(addon.id)}
                   />
-                  <span>{addon.name}</span>
+                  <span>
+                    {addon.name}
+                    {addon.note ? <small>{addon.note}</small> : null}
+                  </span>
                   <span>{included ? "Included" : money(addon.price)}</span>
                 </label>
               );
@@ -160,7 +202,7 @@ export default function PackagesSection() {
         </div>
 
         <aside className={styles.summary} aria-label="Your estimate">
-          <h3>{tier.name}</h3>
+          <h3>{name}</h3>
           <p className={styles.total} aria-live="polite">
             {money(result.total)}
           </p>
@@ -184,21 +226,20 @@ export default function PackagesSection() {
           </ul>
           <dl>
             <div>
-              <dt>Retainer to hold your date</dt>
+              <dt>Retainer to secure your date (40%)</dt>
               <dd>{money(result.retainer)}</dd>
             </div>
             <div>
-              <dt>Balance, one week before</dt>
+              <dt>Balance, due one week before</dt>
               <dd>{money(result.balance)}</dd>
             </div>
           </dl>
           <a href="#book" onClick={onChoose}>
-            Check my date
+            Send this to JJ
           </a>
           <p className={styles.note}>
             {PRICES_CONFIRMED ? "" : "Prices are samples until JJ confirms them. "}
-            Your final quote comes after a free consultation. Travel beyond 20 miles from Maryland
-            is quoted separately.
+            Your final quote comes after a free chat. {note}
           </p>
         </aside>
       </div>

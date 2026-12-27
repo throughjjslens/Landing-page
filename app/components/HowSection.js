@@ -1,11 +1,12 @@
-import { STEPS } from "../../lib/siteContent";
+import { POLICIES, STEPS } from "../../lib/siteContent";
 import styles from "./HowSection.module.css";
 
 export default function HowSection() {
   return (
     <section className={styles.how} id="how" aria-labelledby="how-title">
+      <p className="label">How booking works</p>
       <h2 id="how-title" data-motion="title">
-        Simple, from first message <span>to footage.</span>
+        Easy from hello <span>to footage.</span>
       </h2>
       <ol data-motion="items">
         {STEPS.map(({ title, body }) => (
@@ -15,6 +16,14 @@ export default function HowSection() {
           </li>
         ))}
       </ol>
+      <dl data-motion="items">
+        {POLICIES.map(({ title, body }) => (
+          <div key={title}>
+            <dt>{title}</dt>
+            <dd>{body}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

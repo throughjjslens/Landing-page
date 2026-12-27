@@ -10,6 +10,7 @@ export default function WorkSection({ stats }) {
 
   return (
     <section id="work" className={styles.work} aria-labelledby="work-title">
+      <p className="label">The work</p>
       <h2 id="work-title" data-motion="title">
         Real moments. <span>Real reactions.</span>
       </h2>

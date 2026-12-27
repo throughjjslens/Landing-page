@@ -5,7 +5,10 @@ import styles from "./SiteFooter.module.css";
 export default function SiteFooter() {
   return (
     <footer className={styles.footer}>
-      <Logo className={styles.logo} />
+      <div>
+        <Logo className={styles.logo} />
+        <p>Wedding and event content creation. Making events memorable.</p>
+      </div>
       <nav aria-label="Social">
         <a href={BRAND.instagram}>Instagram</a>
         <a href={BRAND.tiktok}>TikTok</a>

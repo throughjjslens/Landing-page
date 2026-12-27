@@ -10,13 +10,14 @@
 /* ---------- headline, behind the film ---------- */
 
 .title {
+  --size: min(17vw, 36dvh);
   position: absolute;
   inset: 0;
   z-index: 0;
   margin: 0;
   font-family: var(--font-serif), serif;
   font-weight: 500;
-  font-size: min(17vw, 36dvh);
+  font-size: var(--size);
   line-height: 0.86;
   letter-spacing: -0.055em;
 }
@@ -39,6 +40,9 @@
 .lineTwo {
   right: calc(var(--gutter) - 0.06em);
   bottom: -0.06em;
+  /* One line, sized to leave room for the copy on its left. */
+  font-size: min(10.4vw, 21.6dvh, calc((100vw - 530px) / 6.6));
+  letter-spacing: -0.05em;
 }
 
 .lineOne > span,
@@ -105,11 +109,12 @@
 .intro {
   left: var(--gutter);
   bottom: 36px;
-  width: min(23rem, calc(100% - var(--gutter) * 2));
+  width: min(26rem, calc(100% - var(--gutter) * 2));
   pointer-events: none;
 }
 
 .lead {
+  text-wrap: balance;
   margin: 0 0 22px;
   font-size: 18px;
   line-height: 1.5;
@@ -185,7 +190,7 @@
 
 @media (max-width: 860px) {
   .title {
-    font-size: min(23.5vw, 20dvh);
+    --size: min(19.6vw, 16dvh);
   }
 
   .lineOne {
@@ -193,15 +198,16 @@
   }
 
   .lineTwo {
-    top: calc(var(--nav-height) + 4px + 0.84em);
+    top: calc(var(--nav-height) + 4px + var(--size) * 0.96);
     bottom: auto;
+    font-size: calc(var(--size) * 0.68);
   }
 
   .booking {
     top: auto;
     right: auto;
     left: var(--gutter);
-    bottom: 168px;
+    bottom: 196px;
     text-align: left;
   }
 

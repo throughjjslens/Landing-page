@@ -110,7 +110,7 @@ export default function SiteHeader() {
         <div className={styles.actions}>
           <ThemeButton theme={theme} onClick={toggleTheme} />
           <a className={styles.book} href="#book">
-            Book a date
+            Check my date
           </a>
         </div>
       </div>

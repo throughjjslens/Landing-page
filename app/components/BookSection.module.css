@@ -1,6 +1,6 @@
 .book {
-  padding: var(--section) 12px 0;
-  scroll-margin-top: calc((var(--section) - var(--nav-height) - 24px) * -1);
+  padding: 0 12px;
+  scroll-margin-top: calc(var(--nav-height) + 16px);
 }
 
 /* Dark in both themes, so its colors are fixed here. */
@@ -9,6 +9,7 @@
   --muted: #b5ada0;
   --soft: #958d80;
   --line: #4a4337;
+  --accent: #d4b57a;
   --focus: #f3eee6;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

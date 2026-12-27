@@ -1,8 +1,9 @@
 .work {
-  padding: var(--section) 0 0;
-  scroll-margin-top: calc(var(--section) * -0.4);
+  scroll-margin-top: var(--land);
+  padding: var(--section) 0;
 }
 
+.work > :global(.label),
 .work h2 {
   padding: 0 var(--gutter);
 }

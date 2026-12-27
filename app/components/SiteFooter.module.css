@@ -12,6 +12,12 @@
   height: auto;
 }
 
+.footer p {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
 .footer nav {
   display: flex;
   flex-wrap: wrap;

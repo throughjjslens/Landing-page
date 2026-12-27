@@ -4,7 +4,9 @@ import SiteHeader from "./components/SiteHeader";
 import Hero from "./components/Hero";
 import WorkSection from "./components/WorkSection";
 import ServicesSection from "./components/ServicesSection";
-import DeliverySection from "./components/DeliverySection";
+import ExperienceSection from "./components/ExperienceSection";
+import CelebrateSection from "./components/CelebrateSection";
+import WhySection from "./components/WhySection";
 import PackagesSection from "./components/PackagesSection";
 import HowSection from "./components/HowSection";
 import MeetSection from "./components/MeetSection";
@@ -28,10 +30,12 @@ export default async function Home() {
       <main id="main">
         <Hero />
         <WorkSection stats={stats} />
+        <ExperienceSection />
+        <CelebrateSection />
         <ServicesSection />
-        <DeliverySection />
         <PackagesSection />
         <HowSection />
+        <WhySection />
         <MeetSection />
         <FaqSection />
         <BookSection />

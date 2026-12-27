@@ -7,11 +7,16 @@ export default function BookSection() {
     <section className={styles.book} id="book" aria-labelledby="book-title">
       <div className={styles.panel} data-motion="grow">
         <div className={styles.intro}>
-          <h2 id="book-title">
-            Tell us the date. <span>We will bring the cameras.</span>
-          </h2>
+          <div>
+            <p className="label">Check your date</p>
+            <h2 id="book-title">
+              Tell me <span>about your day.</span>
+            </h2>
+          </div>
           <p>
-            Now booking 2027 and 2028.
+            Fill in the form. It takes about two minutes.
+            <br />
+            Based in the DMV and open to everywhere: PA, DE, NYC, NJ, NC, SC, ATL, TX and beyond.
             <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
           </p>
         </div>

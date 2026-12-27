@@ -28,7 +28,7 @@ function writeMessage({ name, event, date, place, notes }, chosen) {
 // Nothing is sent from this page. The answers become a ready-to-send message in
 // the visitor's own email app or Instagram.
 export default function BookingForm() {
-  const [form, setForm] = useState({ name: "", event: EVENTS[0].single, date: "", place: "", notes: "" });
+  const [form, setForm] = useState({ name: "", event: EVENTS[0], date: "", place: "", notes: "" });
   const [status, setStatus] = useState("");
   const [message, setMessage] = useState("");
   const [copied, setCopied] = useState("");
@@ -42,7 +42,9 @@ export default function BookingForm() {
     if (!chosen) return;
     setForm((current) => {
       if (chosen.event) return { ...current, event: chosen.event };
-      return current.event === "Wedding" ? { ...current, event: EVENTS[0].single } : current;
+      return ["Wedding", "Engagement or proposal"].includes(current.event)
+        ? { ...current, event: "Birthday" }
+        : current;
     });
   }, [chosen]);
 
@@ -102,10 +104,10 @@ export default function BookingForm() {
         <label className={styles.half}>
           Event
           <select {...bind("event")}>
-            {EVENTS.map(({ single }) => (
-              <option key={single}>{single}</option>
+            {EVENTS.map((event) => (
+              <option key={event}>{event}</option>
             ))}
-            <option>Something else</option>
+            <option>Other (not listed)</option>
           </select>
         </label>
         <label className={styles.half}>

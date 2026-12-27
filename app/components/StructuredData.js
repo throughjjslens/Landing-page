@@ -28,7 +28,7 @@ const data = {
       founder: { "@type": "Person", name: "JJ", jobTitle: "Founder and creative director" },
       sameAs: [BRAND.instagram, BRAND.tiktok],
       areaServed: AREAS.map(({ type, name }) => ({ "@type": type, name })),
-      knowsAbout: EVENTS.map(({ single }) => `${single} content creation`),
+      knowsAbout: EVENTS.map((event) => `${event} content creation`),
       makesOffer: SERVICES.map(({ title, body }) => ({
         "@type": "Offer",
         itemOffered: { "@type": "Service", name: title, description: body },

@@ -19,7 +19,7 @@ const sans = Outfit({
   display: "swap",
 });
 
-const TITLE = "Event Content Creator in DC, Maryland & Virginia | Through JJ's Lens";
+const TITLE = "Wedding & Celebration Content Creator in the DMV | Through JJ's Lens";
 
 export const metadata = {
   metadataBase: new URL(BRAND.url),

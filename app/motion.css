@@ -28,13 +28,9 @@
   animation: shutter 1.1s var(--glide) var(--delay, 0ms) backwards;
 }
 
-/* Delivery bars run out to their length, then say what arrives. */
-[data-enter="bars"] > :first-child {
+/* The four steps run out to their length. */
+[data-enter="bars"] {
   animation: run 1.1s var(--glide) var(--delay, 0ms) backwards;
-}
-
-[data-enter="bars"] > :last-child {
-  animation: rise 0.7s var(--glide) calc(var(--delay, 0ms) + 0.35s) backwards;
 }
 
 /* The unit appears once the number has settled. */

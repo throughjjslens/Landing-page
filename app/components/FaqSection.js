@@ -5,11 +5,12 @@ export default function FaqSection() {
   return (
     <section className={styles.faq} id="faq" aria-labelledby="faq-title">
       <div className={styles.intro}>
+        <p className="label">Quick answers</p>
         <h2 id="faq-title" data-motion="title">
-          Good questions, <span>short answers.</span>
+          Good <span>questions.</span>
         </h2>
         <p>
-          Something else on your mind? <a href={`mailto:${BRAND.email}`}>Send us an email</a>
+          Something else on your mind? <a href={`mailto:${BRAND.email}`}>Send me an email</a>
         </p>
       </div>
       <div className={styles.list} data-motion="items">
