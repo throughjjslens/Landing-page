@@ -1,0 +1,12 @@
+.clip {
+  overflow: hidden;
+  background: var(--film);
+}
+
+.clip video,
+.clip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+}

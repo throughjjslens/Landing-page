@@ -5,3 +5,10 @@ out
 .DS_Store
 npm-debug.log*
 .vercel
+
+# Agent and editor tooling
+.agents/
+.cursor/
+.gemini/
+AGENTS.md
+CLAUDE.md

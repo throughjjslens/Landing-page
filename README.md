@@ -20,4 +20,4 @@ Then open http://localhost:3000.
 
 ## Edit the text
 
-All the words are in `app/page.js`. Colors are at the top of `app/globals.css`.
+Most of the words, links and clips are in `lib/siteContent.js`; section headings are in `app/components`. Colors are at the top of `app/globals.css`.

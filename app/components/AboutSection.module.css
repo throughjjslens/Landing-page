@@ -1,0 +1,51 @@
+.about {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  padding: var(--section) var(--gutter) 0;
+  scroll-margin-top: calc(var(--section) * -0.4);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  grid-column: 1 / 9;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.copy p {
+  max-width: 32rem;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.55;
+}
+
+.clip {
+  grid-column: 9 / -1;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+}
+
+@media (max-width: 860px) {
+  .about {
+    row-gap: 40px;
+  }
+
+  .copy,
+  .clip {
+    grid-column: 1 / -1;
+  }
+
+  .clip {
+    max-width: 440px;
+  }
+
+  .copy {
+    gap: 28px;
+  }
+
+  .copy p {
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,226 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  /* Run underneath the floating navbar. */
+  margin-top: calc(var(--nav-height) * -1);
+  min-height: max(100dvh, 600px);
+  overflow: hidden;
+}
+
+/* ---------- headline, behind the film ---------- */
+
+.title {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  font-family: var(--font-serif), serif;
+  font-weight: 500;
+  font-size: min(17vw, 36dvh);
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+}
+
+.lineOne,
+.lineTwo {
+  position: absolute;
+  display: block;
+  white-space: nowrap;
+  /* Clip the rise-in without cutting ascenders or the y. */
+  overflow: hidden;
+  padding: 0.08em 0.06em 0.24em;
+}
+
+.lineOne {
+  top: calc(var(--nav-height) + 1dvh);
+  left: calc(var(--gutter) - 0.08em);
+}
+
+.lineTwo {
+  right: calc(var(--gutter) - 0.06em);
+  bottom: -0.06em;
+}
+
+.lineOne > span,
+.lineTwo > span {
+  display: block;
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lineTwo > span {
+  animation-delay: 0.12s;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+/* ---------- supporting copy, above the film ---------- */
+
+.booking,
+.intro {
+  position: absolute;
+  z-index: 2;
+  animation: appear 0.6s 0.45s ease-out both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* A halo of page color keeps small text readable while film passes behind. */
+.booking,
+.lead {
+  text-shadow: 0 0 2px var(--bg), 0 0 4px var(--bg), 0 0 8px var(--bg), 0 0 14px var(--bg),
+    0 0 20px var(--bg);
+}
+
+.booking {
+  top: calc(var(--nav-height) + 3dvh);
+  right: var(--gutter);
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: right;
+  pointer-events: none;
+}
+
+.booking strong,
+.booking span {
+  display: block;
+}
+
+.booking strong {
+  font-weight: 500;
+}
+
+.booking span {
+  color: var(--muted);
+}
+
+.intro {
+  left: var(--gutter);
+  bottom: 36px;
+  width: min(23rem, calc(100% - var(--gutter) * 2));
+  pointer-events: none;
+}
+
+.lead {
+  margin: 0 0 22px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.actions a {
+  pointer-events: auto;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.15s ease-out;
+}
+
+.cta svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease-out;
+}
+
+.cta:hover svg {
+  transform: translateX(4px);
+}
+
+.cta:active {
+  transform: scale(0.97);
+}
+
+/* Solid fill, so it stays readable when film passes behind it. */
+.watch {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1.5px var(--fg);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease-out;
+}
+
+.watch:hover {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+}
+
+.watch:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 860px) {
+  .title {
+    font-size: min(23.5vw, 20dvh);
+  }
+
+  .lineOne {
+    top: calc(var(--nav-height) + 4px);
+  }
+
+  .lineTwo {
+    top: calc(var(--nav-height) + 4px + 0.84em);
+    bottom: auto;
+  }
+
+  .booking {
+    top: auto;
+    right: auto;
+    left: var(--gutter);
+    bottom: 168px;
+    text-align: left;
+  }
+
+  .intro {
+    bottom: max(24px, env(safe-area-inset-bottom));
+  }
+
+  .lead {
+    margin-bottom: 18px;
+    font-size: 17px;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+
+  .cta,
+  .watch {
+    padding: 0 18px;
+    font-size: 15px;
+  }
+}

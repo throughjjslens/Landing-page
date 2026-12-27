@@ -1,4 +1,6 @@
-import { Cormorant_Garamond, Montserrat } from "next/font/google";
+import { Cormorant_Garamond, Outfit } from "next/font/google";
+import StructuredData from "./components/StructuredData";
+import { BRAND } from "../lib/siteContent";
 import "./globals.css";
 
 const serif = Cormorant_Garamond({
@@ -6,30 +8,55 @@ const serif = Cormorant_Garamond({
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   variable: "--font-serif",
+  display: "swap",
 });
 
-const sans = Montserrat({
+const sans = Outfit({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--font-sans",
+  display: "swap",
 });
 
+const TITLE = "Event Videographer in DC, Maryland & Virginia | Through JJ's Lens";
+
 export const metadata = {
-  title: "Through JJ's Lens | Coming soon",
-  description:
-    "Wedding and celebration content creation. Our new website is coming soon. Now booking 2027 and 2028.",
+  metadataBase: new URL(BRAND.url),
+  title: TITLE,
+  description: BRAND.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: `${BRAND.eyebrow} ${BRAND.name}`,
+    title: TITLE,
+    description: BRAND.description,
+    locale: "en_US",
+  },
+  twitter: { card: "summary_large_image" },
+  // Let Google show full-size images and video previews.
+  robots: {
+    index: true,
+    follow: true,
+    "max-image-preview": "large",
+    "max-video-preview": -1,
+    "max-snippet": -1,
+  },
 };
 
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#FFFCF6",
+  themeColor: "#F2EEE6",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${serif.variable} ${sans.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <StructuredData />
+      </body>
     </html>
   );
 }

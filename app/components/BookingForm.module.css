@@ -1,0 +1,117 @@
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 16px;
+}
+
+.form label {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.form .half {
+  grid-column: auto;
+}
+
+.form input,
+.form select,
+.form textarea {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  min-height: 56px;
+  margin: 0;
+  padding: 14px 18px;
+  border: 1.5px solid #857a68;
+  border-radius: 14px;
+  background-color: #241f18;
+  color: var(--fg);
+  color-scheme: dark;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 400;
+  transition: border-color 0.2s ease;
+}
+
+.form select {
+  padding-right: 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3eee6' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 20px;
+  cursor: pointer;
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+.form input:hover,
+.form select:hover,
+.form textarea:hover {
+  border-color: var(--fg);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.15s ease-out;
+}
+
+.primary {
+  background: var(--fg);
+  color: #17140f;
+}
+
+.primary:hover {
+  background: #fff;
+}
+
+.secondary {
+  box-shadow: inset 0 0 0 1.5px var(--fg);
+}
+
+.secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.primary:active,
+.secondary:active {
+  transform: scale(0.97);
+}
+
+.status {
+  grid-column: 1 / -1;
+  min-height: 1.6em;
+  margin: -8px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+@media (max-width: 480px) {
+  .form .half {
+    grid-column: 1 / -1;
+  }
+}
