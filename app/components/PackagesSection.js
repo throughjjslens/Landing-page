@@ -5,17 +5,14 @@ import { onChooseKind, setChosenPackage } from "../../lib/chosenPackage";
 import {
   ADDONS,
   ALWAYS_INCLUDED,
-  EXTRA_REEL,
   MAX_EXTRA_REELS,
   MAX_HOURS,
   PACKAGES,
-  PRICES_CONFIRMED,
-  RATE_NOTE,
   count,
   estimate,
   money,
   reelsIncluded,
-  tierPrice,
+  startingAt,
 } from "../../lib/packages";
 import styles from "./PackagesSection.module.css";
 
@@ -93,7 +90,7 @@ export default function PackagesSection() {
       event,
       name,
       summary: `${name}: ${result.lines.map((line) => line.label).join(", ")}`,
-      total: money(result.total),
+      total: "",
     });
 
   return (
@@ -102,9 +99,12 @@ export default function PackagesSection() {
         <div>
           <p className="label">Packages</p>
           <h2 id="packages-title" data-motion="title">
-            Clear coverage. <span>Clear prices.</span>
+            Built around <span>your day.</span>
           </h2>
-          <p>No guessing. Pick what fits, then change the hours to see your price.</p>
+          <p>
+            {PACKAGES[kind].label} start at <strong>{money(startingAt(kind))}</strong>. Pick what fits and
+            I will shape the exact quote with you on a free chat.
+          </p>
         </div>
         <div className={styles.kinds} role="group" aria-label="Type of event">
           {Object.entries(PACKAGES).map(([key, { label }]) => (
@@ -152,10 +152,12 @@ export default function PackagesSection() {
                   {t.name}
                   {t.popular ? <em>Most popular</em> : null}
                 </span>
-                <span className={styles.price}>{money(tierPrice(t, days))}</span>
+                <span className={styles.price}>
+                  {days === 2 ? `${t.hours} hours each day` : `Up to ${count(t.hours, "hour")}`}
+                </span>
                 <span className={styles.blurb}>{t.blurb}</span>
                 <span className={styles.hours}>
-                  {days === 2 ? `${t.hours} hours each day` : `Up to ${count(t.hours, "hour")}`}
+                  {count(reelsIncluded(t.hours, days, t.luxury), "edited reel")} included
                 </span>
               </label>
             ))}
@@ -163,7 +165,7 @@ export default function PackagesSection() {
 
           <Stepper
             label={days === 2 ? "Hours on each day" : "Hours"}
-            note={RATE_NOTE}
+            note="More hours, more moments caught"
             value={hours}
             min={minHours}
             max={MAX_HOURS}
@@ -171,7 +173,7 @@ export default function PackagesSection() {
           />
           <Stepper
             label="Extra edited reels"
-            note={`${reelsIncluded(hours, days, tier.luxury)} included, then ${money(EXTRA_REEL)} each`}
+            note={`${reelsIncluded(hours, days, tier.luxury)} included, extras are available`}
             value={extraReels}
             min={0}
             max={MAX_EXTRA_REELS}
@@ -194,26 +196,19 @@ export default function PackagesSection() {
                     {addon.name}
                     {addon.note ? <small>{addon.note}</small> : null}
                   </span>
-                  <span>{included ? "Included" : money(addon.price)}</span>
+                  <span>{included ? "Included" : "Optional"}</span>
                 </label>
               );
             })}
           </fieldset>
         </div>
 
-        <aside className={styles.summary} aria-label="Your estimate">
+        <aside className={styles.summary} aria-label="Your package">
           <h3>{name}</h3>
-          <p className={styles.total} aria-live="polite">
-            {money(result.total)}
+          <p className={styles.total}>
+            <small>{PACKAGES[kind].label} start at</small>
+            {money(startingAt(kind))}
           </p>
-          <ul className={styles.lines}>
-            {result.lines.map((line) => (
-              <li key={line.label}>
-                <span>{line.label}</span>
-                <span>{money(line.price)}</span>
-              </li>
-            ))}
-          </ul>
           <ul className={styles.included} aria-label="Included">
             {[...result.included, ...ALWAYS_INCLUDED].map((item) => (
               <li key={item}>
@@ -224,22 +219,12 @@ export default function PackagesSection() {
               </li>
             ))}
           </ul>
-          <dl>
-            <div>
-              <dt>Retainer to secure your date (40%)</dt>
-              <dd>{money(result.retainer)}</dd>
-            </div>
-            <div>
-              <dt>Balance, due one week before</dt>
-              <dd>{money(result.balance)}</dd>
-            </div>
-          </dl>
           <a href="#book" onClick={onChoose}>
-            Send this to JJ
+            Get my exact quote
           </a>
           <p className={styles.note}>
-            {PRICES_CONFIRMED ? "" : "Prices are samples until JJ confirms them. "}
-            Your final quote comes after a free chat. {note}
+            Free chat first. We talk vibe, timeline and music, and I walk you through how it works.
+            A 40% retainer then holds your date. {note}
           </p>
         </aside>
       </div>

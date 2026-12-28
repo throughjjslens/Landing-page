@@ -12,6 +12,7 @@ export default function SiteFooter() {
       <nav aria-label="Social">
         <a href={BRAND.instagram}>Instagram</a>
         <a href={BRAND.tiktok}>TikTok</a>
+        <a href="/review">Leave a review</a>
         <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
       </nav>
     </footer>

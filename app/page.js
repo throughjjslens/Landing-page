@@ -11,6 +11,7 @@ import PackagesSection from "./components/PackagesSection";
 import HowSection from "./components/HowSection";
 import TrendsSection from "./components/TrendsSection";
 import MeetSection from "./components/MeetSection";
+import ReviewsSection from "./components/ReviewsSection";
 import FaqSection from "./components/FaqSection";
 import BookSection from "./components/BookSection";
 import SiteFooter from "./components/SiteFooter";
@@ -39,6 +40,7 @@ export default async function Home() {
         <WhySection />
         <TrendsSection />
         <MeetSection />
+        <ReviewsSection />
         <FaqSection />
         <BookSection />
       </main>

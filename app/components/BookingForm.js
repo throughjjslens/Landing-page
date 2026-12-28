@@ -23,7 +23,7 @@ function writeMessage(form, chosen) {
     date && `Date: ${longDate(date)}`,
     place.trim() && `Location: ${place.trim()}`,
     chosen && `Package: ${chosen.summary}`,
-    chosen && `Estimate: ${chosen.total}`,
+    chosen?.total && `Estimate: ${chosen.total}`,
   ].filter(Boolean);
   return ["Hi JJ,", details.join("\n"), notes.trim(), "Are you available?"]
     .filter(Boolean)
@@ -103,7 +103,7 @@ export default function BookingForm() {
         {chosen ? (
           <p className={styles.chosen}>
             <span>{chosen.name}</span>
-            <span>{chosen.total}</span>
+            {chosen.total ? <span>{chosen.total}</span> : null}
           </p>
         ) : null}
         <label>
