@@ -108,6 +108,9 @@
   max-width: 1400px;
   margin: clamp(20px, 4dvh, 44px) auto 0;
   height: clamp(380px, 70dvh, 720px);
+  /* Soft edges, so the film fades out instead of getting cut off. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
 }
 
 .cta {
