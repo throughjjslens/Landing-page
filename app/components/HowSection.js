@@ -1,4 +1,4 @@
-import { POLICIES, STEPS } from "../../lib/siteContent";
+import { STEPS } from "../../lib/siteContent";
 import styles from "./HowSection.module.css";
 
 export default function HowSection() {
@@ -16,14 +16,6 @@ export default function HowSection() {
           </li>
         ))}
       </ol>
-      <dl data-motion="items">
-        {POLICIES.map(({ title, body }) => (
-          <div key={title}>
-            <dt>{title}</dt>
-            <dd>{body}</dd>
-          </div>
-        ))}
-      </dl>
     </section>
   );
 }
