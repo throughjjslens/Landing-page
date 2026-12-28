@@ -101,6 +101,13 @@ h2 {
 h2 span {
   display: block;
   color: var(--soft);
+  /* Editorial accent: a serif italic line under the bold sans heading. */
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.14em;
+  letter-spacing: -0.02em;
+  line-height: 0.96;
 }
 
 /* Names the section, above its heading. Doubled to win over section text styles. */

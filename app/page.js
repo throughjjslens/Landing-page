@@ -9,6 +9,7 @@ import CelebrateSection from "./components/CelebrateSection";
 import WhySection from "./components/WhySection";
 import PackagesSection from "./components/PackagesSection";
 import HowSection from "./components/HowSection";
+import TrendsSection from "./components/TrendsSection";
 import MeetSection from "./components/MeetSection";
 import FaqSection from "./components/FaqSection";
 import BookSection from "./components/BookSection";
@@ -36,6 +37,7 @@ export default async function Home() {
         <PackagesSection />
         <HowSection />
         <WhySection />
+        <TrendsSection />
         <MeetSection />
         <FaqSection />
         <BookSection />
