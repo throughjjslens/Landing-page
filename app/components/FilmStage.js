@@ -55,16 +55,37 @@ export default function FilmStage() {
       });
     };
 
-    // Let the page become usable first; the film follows a moment later.
-    const useIdle = "requestIdleCallback" in window;
-    const wait = useIdle
-      ? window.requestIdleCallback(start, { timeout: 1200 })
-      : window.setTimeout(start, 200);
+    // The film sits below the fold now, so it starts rolling when it comes into view.
+    let observer = null;
+    let idle = null;
+    let timer = null;
+    const launch = () => {
+      if ("requestIdleCallback" in window) {
+        idle = window.requestIdleCallback(start, { timeout: 800 });
+      } else {
+        timer = window.setTimeout(start, 100);
+      }
+    };
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            launch();
+          }
+        },
+        { rootMargin: "0px 0px 20% 0px", threshold: 0.05 }
+      );
+      observer.observe(canvas);
+    } else {
+      launch();
+    }
 
     return () => {
       cancelled = true;
-      if (useIdle) window.cancelIdleCallback(wait);
-      else window.clearTimeout(wait);
+      if (observer) observer.disconnect();
+      if (idle !== null) window.cancelIdleCallback(idle);
+      if (timer !== null) window.clearTimeout(timer);
       if (handle) handle.stop();
     };
   }, [mode]);
