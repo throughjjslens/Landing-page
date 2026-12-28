@@ -9,16 +9,17 @@ export default function MeetSection() {
         <div className={styles.copy} data-motion="items">
           <p className={styles.lead}>
             I&rsquo;m the founder and creative director of Through JJ&rsquo;s Lens, based in Maryland.
-            I see ordinary moments differently, and I turn them into content couples relive and share
-            for years.
+            Couples, families, friends, graduates, new parents, birthday stars. Whoever you are and
+            whatever you&rsquo;re celebrating, you&rsquo;re welcome here.
           </p>
           <p>
-            I grew up on music from across Africa, the Caribbean and the US, so I can plan around your
-            culture and your playlist, whether that is Cameroonian, Nigerian, Ghanaian, Ivorian,
-            Congolese, South African or something all your own.
+            I turn real moments into reels you&rsquo;ll replay and share for years. I grew up on music
+            from across Africa, the Caribbean and the US, so your culture and your playlist are always
+            in good hands.
           </p>
           <p>
-            I show up energetic, welcoming and ready to make your people comfortable on camera.
+            You stay in the moment. Dance, laugh, hug your people. I bring the energy and cover the
+            content.
           </p>
         </div>
       </div>

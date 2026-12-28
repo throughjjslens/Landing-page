@@ -4,9 +4,9 @@ import styles from "./WhySection.module.css";
 export default function WhySection() {
   return (
     <section className={styles.why} id="why" aria-labelledby="why-title">
-      <p className="label">Why couples pick JJ</p>
+      <p className="label">Why people pick JJ</p>
       <h2 id="why-title" data-motion="title">
-        Simple, fast <span>and fun.</span>
+        Live the moment. <span>I&rsquo;ve got the content.</span>
       </h2>
       <div className={styles.list} data-motion="items">
         {REASONS.map(({ title, body }) => (
