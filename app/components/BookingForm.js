@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { getChosenPackage, subscribeChosenPackage } from "../../lib/chosenPackage";
-import { BOOKING_YEARS, BRAND, EVENTS } from "../../lib/siteContent";
+import { BOOKING_YEARS, BRAND, EVENTS, OTHER_EVENT } from "../../lib/siteContent";
 import styles from "./BookingForm.module.css";
 
 const FIRST_DAY = `${BOOKING_YEARS[0]}-01-01`;
@@ -11,7 +11,12 @@ const LAST_DAY = `${BOOKING_YEARS[BOOKING_YEARS.length - 1]}-12-31`;
 const longDate = (value) =>
   new Date(`${value}T12:00:00`).toLocaleDateString("en-US", { dateStyle: "long" });
 
-function writeMessage({ name, event, date, place, notes }, chosen) {
+const eventName = (form) =>
+  form.event === OTHER_EVENT ? form.other.trim() || "Other event" : form.event;
+
+function writeMessage(form, chosen) {
+  const { name, date, place, notes } = form;
+  const event = eventName(form);
   const details = [
     name.trim() && `Name: ${name.trim()}`,
     `Event: ${event}`,
@@ -28,7 +33,7 @@ function writeMessage({ name, event, date, place, notes }, chosen) {
 // Nothing is sent from this page. The answers become a ready-to-send message in
 // the visitor's own email app or Instagram.
 export default function BookingForm() {
-  const [form, setForm] = useState({ name: "", event: EVENTS[0], date: "", place: "", notes: "" });
+  const [form, setForm] = useState({ name: "", event: EVENTS[0], other: "", date: "", place: "", notes: "" });
   const [status, setStatus] = useState("");
   const [message, setMessage] = useState("");
   const [copied, setCopied] = useState("");
@@ -59,7 +64,7 @@ export default function BookingForm() {
 
   const onSubmit = (e) => {
     e.preventDefault();
-    const subject = `${form.event}${form.date ? ` on ${longDate(form.date)}` : ""}`;
+    const subject = `${eventName(form)}${form.date ? ` on ${longDate(form.date)}` : ""}`;
     window.location.href = `mailto:${BRAND.email}?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(writeMessage(form, chosen))}`;
@@ -67,6 +72,10 @@ export default function BookingForm() {
   };
 
   const openMessage = () => {
+    if (form.event === OTHER_EVENT && !form.other.trim()) {
+      setStatus("Please type what you are celebrating first.");
+      return;
+    }
     setMessage(writeMessage(form, chosen));
     setCopied("");
     dialogRef.current.showModal();
@@ -107,13 +116,25 @@ export default function BookingForm() {
             {EVENTS.map((event) => (
               <option key={event}>{event}</option>
             ))}
-            <option>Other (not listed)</option>
+            <option>{OTHER_EVENT}</option>
           </select>
         </label>
         <label className={styles.half}>
           Date
           <input type="date" min={FIRST_DAY} max={LAST_DAY} {...bind("date")} />
         </label>
+        {form.event === OTHER_EVENT ? (
+          <label>
+            What are you celebrating?
+            <input
+              type="text"
+              required
+              autoComplete="off"
+              placeholder="For example: anniversary, retirement, naming ceremony"
+              {...bind("other")}
+            />
+          </label>
+        ) : null}
         <label>
           Venue or city
           <input type="text" autoComplete="off" {...bind("place")} />
