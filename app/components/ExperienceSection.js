@@ -4,7 +4,7 @@ import styles from "./ExperienceSection.module.css";
 export default function ExperienceSection() {
   return (
     <section className={styles.experience} id="experience" aria-labelledby="experience-title">
-      <p className="label">JJ’s Experience</p>
+      <p className="label">The JJ’s Experience</p>
       <h2 id="experience-title" data-motion="title">
         You party. <span>I make it unforgettable.</span>
       </h2>
