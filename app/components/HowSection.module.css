@@ -90,3 +90,8 @@
     margin-top: 4px;
   }
 }
+
+/* Seven steps: the last one runs across the full width. */
+.how li:last-child:nth-child(3n + 1) {
+  grid-column: 1 / -1;
+}

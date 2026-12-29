@@ -201,3 +201,37 @@
   margin-top: 8px;
   box-sizing: border-box;
 }
+
+.thanks {
+  padding: 32px;
+  border-radius: var(--radius);
+  background: var(--pill);
+  text-align: center;
+}
+
+.thanks h2 {
+  font-size: clamp(32px, 6vw, 48px);
+  letter-spacing: -0.03em;
+}
+
+.thanks p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.thanks a {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--fg);
+}
+
+.thanks .stars {
+  color: var(--gold);
+  font-size: 28px;
+  letter-spacing: 0.15em;
+}
+
+.primary:disabled {
+  opacity: 0.6;
+}

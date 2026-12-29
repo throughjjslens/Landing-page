@@ -214,3 +214,40 @@
     grid-column: 1 / -1;
   }
 }
+
+.opt {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.checks {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 4px 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.checks legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.form .checks label {
+  grid-template-columns: 22px 1fr;
+  align-items: center;
+  gap: 12px;
+  font-weight: 400;
+}
+
+.form .checks input {
+  appearance: auto;
+  width: 20px;
+  min-height: 0;
+  height: 20px;
+  accent-color: #d4b57a;
+}

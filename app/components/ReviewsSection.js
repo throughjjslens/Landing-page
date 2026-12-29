@@ -1,5 +1,10 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { REVIEWS } from "../../lib/reviews";
 import styles from "./ReviewsSection.module.css";
+
+const FIRST = 3;
 
 const Stars = ({ count = 5 }) => (
   <span className={styles.stars} role="img" aria-label={`${count} out of 5 stars`}>
@@ -8,7 +13,22 @@ const Stars = ({ count = 5 }) => (
 );
 
 export default function ReviewsSection() {
-  const has = REVIEWS.length > 0;
+  // Approved reviews come from the reviews database. REVIEWS in lib/reviews.js are
+  // any you add by hand.
+  const [saved, setSaved] = useState([]);
+  const [more, setMore] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/reviews")
+      .then((res) => (res.ok ? res.json() : { reviews: [] }))
+      .then((data) => setSaved(data.reviews || []))
+      .catch(() => {});
+  }, []);
+
+  const reviews = [...REVIEWS.map((r, i) => ({ ...r, id: `by-hand-${i}` })), ...saved];
+  const has = reviews.length > 0;
+  const shown = more ? reviews : reviews.slice(0, FIRST);
+  const average = has ? reviews.reduce((sum, r) => sum + (r.stars || 5), 0) / reviews.length : 0;
 
   return (
     <section id="reviews" className={styles.reviews} aria-labelledby="reviews-title">
@@ -18,20 +38,31 @@ export default function ReviewsSection() {
       </h2>
 
       {has ? (
-        <ul className={styles.cards} data-motion="items">
-          {REVIEWS.map((review) => (
-            <li key={review.name + review.text.slice(0, 12)}>
-              <Stars count={review.stars} />
-              <blockquote>{review.text}</blockquote>
-              <p>
-                <strong>{review.name}</strong>
-                <span>{review.event}</span>
-              </p>
-            </li>
-          ))}
-        </ul>
+        <>
+          <p className={styles.average}>
+            <Stars count={Math.round(average)} /> {average.toFixed(1)} from {reviews.length} review
+            {reviews.length === 1 ? "" : "s"}
+          </p>
+          <ul className={styles.cards}>
+            {shown.map((review) => (
+              <li key={review.id}>
+                <Stars count={review.stars} />
+                <blockquote>{review.text}</blockquote>
+                <p>
+                  <strong>{review.name}</strong>
+                  <span>{review.event}</span>
+                </p>
+              </li>
+            ))}
+          </ul>
+          {reviews.length > FIRST ? (
+            <button type="button" className={styles.more} onClick={() => setMore(!more)}>
+              {more ? "Show fewer" : `Read all ${reviews.length} reviews`}
+            </button>
+          ) : null}
+        </>
       ) : (
-        <div className={styles.invite} data-motion="items">
+        <div className={styles.invite}>
           <Stars />
           <p>Celebrated with JJ? Your words could be right here.</p>
         </div>

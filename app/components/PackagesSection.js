@@ -13,13 +13,14 @@ import {
   startingAt,
   startingAtStyle,
 } from "../../lib/packages";
+import WeddingPackages from "./WeddingPackages";
 import styles from "./PackagesSection.module.css";
 
 const firstStyle = (kind) => Object.keys(PACKAGES[kind].styles)[0];
 
 export default function PackagesSection() {
   const [kind, setKind] = useState("wedding");
-  const [styleId, setStyleId] = useState("white");
+  const [styleId, setStyleId] = useState("all");
   const [jump, setJump] = useState(0);
   const panel = useRef(null);
 
@@ -58,6 +59,7 @@ export default function PackagesSection() {
     setChosenPackage({
       event,
       name,
+      pkg: tier?.name,
       summary: tier
         ? `${name} (${days === 2 ? `${tier.hours} hours each day` : `up to ${count(tier.hours, "hour")}`})`
         : name,
@@ -76,8 +78,7 @@ export default function PackagesSection() {
             Built around <span>your day.</span>
           </h2>
           <p>
-            {label} start at <strong>{money(startingAt(kind))}</strong>. Tap one to see exactly what you get.
-            I shape your final quote with you on a free chat.
+            {label} start at <strong>{money(startingAt(kind))}</strong>. See exactly what you get, then request a personalized quote.
           </p>
         </div>
         <div className={styles.kinds} role="group" aria-label="Type of event">
@@ -89,7 +90,9 @@ export default function PackagesSection() {
         </div>
       </div>
 
-      {hasStyles ? (
+      {kind === "wedding" ? <WeddingPackages /> : null}
+
+      {hasStyles && kind !== "wedding" ? (
         <div className={styles.choices} role="group" aria-label="Which wedding?" data-motion="items">
           {Object.entries(choices).map(([key, choice]) => (
             <button key={key} type="button" aria-pressed={key === styleId} onClick={() => pickStyle(key)}>
@@ -106,7 +109,8 @@ export default function PackagesSection() {
         </div>
       ) : null}
 
-      <div className={styles.panel} ref={panel} aria-live="polite">
+      {kind !== "wedding" ? (
+      <div className={styles.panel} ref={panel}>
         <div className={styles.top}>
           <div>
             <p className={styles.eyebrow}>{hasStyles ? "Wedding packages" : "Packages"}</p>
@@ -194,6 +198,7 @@ export default function PackagesSection() {
           </p>
         </div>
       </div>
+      ) : null}
     </section>
   );
 }
