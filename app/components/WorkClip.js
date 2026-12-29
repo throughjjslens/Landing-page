@@ -39,7 +39,7 @@ export default function WorkClip({ item, className = "" }) {
   return (
     <div className={`${styles.clip} ${className}`}>
       {failed ? (
-        <img src={item.poster} alt={item.alt} width="360" height="640" />
+        <img src={item.poster} alt={item.alt} width="720" height="1280" />
       ) : (
         <video
           ref={videoRef}
