@@ -1,0 +1,273 @@
+.gallery {
+  margin-top: clamp(36px, 5vw, 72px);
+  padding: 0 var(--gutter);
+}
+
+.gallery svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin: 0 calc(var(--gutter) * -1) 20px;
+  padding: 0 var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pill);
+  color: var(--fg);
+  font: inherit;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tabs button span {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.tabs button[aria-pressed="true"] {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+}
+
+.tabs button[aria-pressed="true"] span {
+  color: inherit;
+  opacity: 0.7;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid li {
+  min-width: 0;
+}
+
+.card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  background: #1a1611;
+  color: #fff;
+  cursor: pointer;
+  isolation: isolate;
+  transition: transform 0.25s ease;
+}
+
+.card:active {
+  transform: scale(0.98);
+}
+
+.card img,
+.card video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.card::after {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 38%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.tag {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 2;
+  font-size: 14px;
+  font-weight: 500;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+.play {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  padding: 8px;
+  box-sizing: content-box;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  fill: currentColor;
+  stroke: none;
+  backdrop-filter: blur(6px);
+}
+
+.more {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 28px auto 0;
+  padding: 15px 30px;
+  border: 1px solid var(--btn-bg);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-weight: 500;
+}
+
+.more span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+@media (hover: hover) {
+  .card:hover img {
+    transform: scale(1.04);
+  }
+}
+
+@media (min-width: 700px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* On "All", the first reel is shown big. */
+  .featured li:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .featured li:first-child .card {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
+
+@media (min-width: 1400px) {
+  .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* ---------- full-screen viewer ---------- */
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 3vw, 40px);
+  background: rgba(10, 8, 6, 0.94);
+  color: #f3eee6;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.stage video {
+  display: block;
+  width: auto;
+  max-width: 92vw;
+  height: min(78vh, 78dvh);
+  aspect-ratio: 9 / 16;
+  border-radius: 18px;
+  background: #000;
+  object-fit: cover;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+  font-size: 15px;
+}
+
+.meta span:last-child {
+  opacity: 0.6;
+}
+
+.book {
+  padding: 13px 28px;
+  border-radius: 999px;
+  background: #f3eee6;
+  color: #17140f;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.close,
+.nav {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+  cursor: pointer;
+}
+
+.close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+@media (max-width: 700px) {
+  .nav {
+    display: none;
+  }
+
+  .stage video {
+    height: min(74vh, 74dvh);
+  }
+}

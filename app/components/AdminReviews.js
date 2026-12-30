@@ -6,7 +6,13 @@ import styles from "./AdminReviews.module.css";
 const when = (iso) => new Date(iso).toLocaleDateString("en-US", { dateStyle: "medium" });
 
 export default function AdminReviews() {
-  const [code, setCode] = useState("");
+  const [code, setCode] = useState(() => {
+    try {
+      return sessionStorage.getItem("jjAdminCode") || "";
+    } catch {
+      return "";
+    }
+  });
   const [reviews, setReviews] = useState(null);
   const [message, setMessage] = useState("");
   const [filter, setFilter] = useState("pending");
@@ -25,7 +31,12 @@ export default function AdminReviews() {
     e?.preventDefault();
     setMessage("");
     const { res, data } = await call("GET");
-    if (res.ok) return setReviews(data.reviews);
+    if (res.ok) {
+      try {
+        sessionStorage.setItem("jjAdminCode", code);
+      } catch {}
+      return setReviews(data.reviews);
+    }
     setMessage(
       data.error === "setup"
         ? "The admin code is not set yet. In Vercel, open the project, then Settings, Environment Variables, add REVIEW_ADMIN_CODE with a code only you know, and redeploy."
@@ -63,6 +74,9 @@ export default function AdminReviews() {
   return (
     <main className={styles.page}>
       <h1>Manage reviews</h1>
+      <p>
+        <a href="/admin/gallery">Manage the video gallery</a>
+      </p>
       <div className={styles.tabs} role="group" aria-label="Show">
         {[
           ["pending", `Waiting (${count("pending")})`],
